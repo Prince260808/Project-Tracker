@@ -11,7 +11,7 @@ export function Avatar({ user, size = 28, className = '', showName = false }: Av
   const fontSize = Math.max(9, Math.floor(size * 0.38))
 
   return (
-    <div className={`flex items-center gap-2 ${className}`}>
+    <div className={`flex items-center gap-2 min-w-0 ${className}`}>
       <div
         title={user.name}
         style={{
@@ -27,7 +27,9 @@ export function Avatar({ user, size = 28, className = '', showName = false }: Av
         {user.initials}
       </div>
       {showName && (
-        <span className="text-xs text-slate-400 truncate">{user.name}</span>
+        <span className="text-xs text-slate-400 truncate max-w-[100px] sm:max-w-[150px] md:max-w-full">
+          {user.name}
+        </span>
       )}
     </div>
   )

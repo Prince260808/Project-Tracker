@@ -5,7 +5,7 @@ import { ListRow } from './ListRow'
 
 function EmptyList({ onClear }: { onClear: () => void }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 h-full">
+    <div className="flex flex-col items-center justify-center gap-3 h-full px-4">
       <div className="w-14 h-14 rounded-full border-2 border-dashed border-slate-700 flex items-center justify-center">
         <span className="text-2xl opacity-30">📋</span>
       </div>
@@ -42,6 +42,7 @@ export function ListView() {
 
   return (
     <div className="flex flex-col h-full">
+      {/* Header */}
       <ListHeader />
 
       {/* Virtual scroll container */}
@@ -62,9 +63,9 @@ export function ListView() {
         </div>
       </div>
 
-      {/* Row count footer */}
+      {/* Footer with row count */}
       <div
-        className="flex items-center justify-between px-5 py-1.5 border-t border-slate-800 flex-shrink-0"
+        className="flex flex-col md:flex-row items-start md:items-center justify-between px-4 py-2 border-t border-slate-800 flex-shrink-0 gap-1 md:gap-0"
         style={{ background: '#161b27' }}
       >
         <span className="text-[11px] text-slate-600">
